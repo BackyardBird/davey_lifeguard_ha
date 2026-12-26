@@ -1,3 +1,5 @@
+> **Fork of [ForWarZz/davey_lifeguard_ha](https://github.com/ForWarZz/davey_lifeguard_ha)** with one change, based on 1.4.4: pH, ORP, salt and temperature are no longer held at their previous value while the Lifeguard reports no flow.
+
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/morganbattig)
 
 # Home Assistant Integration: Davey Lifeguard

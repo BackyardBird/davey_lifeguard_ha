@@ -9,14 +9,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.redact import async_redact_data
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import (
-    DOMAIN,
-    ORP_SENSOR_KEY,
-    PH_SENSOR_KEY,
-    SALT_SENSOR_KEY,
-    SENSITIVE_KEYS,
-    TEMP_SENSOR_KEY,
-)
+from .const import DOMAIN, SENSITIVE_KEYS
 from .davey.davey_exception import (
     DaveyAPIException,
     DaveyAuthException,
@@ -58,16 +51,10 @@ class DaveyCoordinator(DataUpdateCoordinator):
                     _LOGGER.warning("No data received from the device")
                     return None
 
-                previous_data = self.data or {}
-                if full_data.get("flow") == 0:
-                    for sensor_key in (
-                        PH_SENSOR_KEY,
-                        ORP_SENSOR_KEY,
-                        SALT_SENSOR_KEY,
-                        TEMP_SENSOR_KEY,
-                    ):
-                        if sensor_key in previous_data:
-                            full_data[sensor_key] = previous_data[sensor_key]
+                # Fork change: upstream kept the previous pH, ORP, salt and temperature
+                # here while flow == 0. Some installations report no flow while water
+                # is moving (chlorinator unpowered in cold water), so the readings are
+                # passed on as received. Filter on real circulation in HA if needed.
 
                 _LOGGER.debug("Device data fetched successfully")
                 _LOGGER.debug(
